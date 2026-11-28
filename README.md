@@ -12,7 +12,7 @@
 
 安燃把原生桌宠、任务状态气泡和 Agent 连接放在同一个插件里。Kimi、WorkBuddy、vBuddy、千问和豆包共用同一份角色素材与原生运行器，不需要另装第二个 MCP 产品，也不需要手动解压运行器。
 
-**当前公开版本：0.2.44｜Apple Silicon Mac｜Apache-2.0**
+**当前公开版本：0.2.45｜Apple Silicon Mac｜Apache-2.0**
 
 ### 桌面上的一个伙伴
 
@@ -81,7 +81,7 @@ WorkBuddy 5.0.0 及以上版本可以在官方 MCP 配置中使用下面的公�
       "command": "npx",
       "args": [
         "-y",
-        "github:yuchangxu1989-Openclaw/anran-pet#v0.2.44",
+        "github:yuchangxu1989-Openclaw/anran-pet#v0.2.45",
         "mcp",
         "--stdio",
         "--host",
@@ -102,8 +102,8 @@ WorkBuddy 5.0.0 及以上版本可以在官方 MCP 配置中使用下面的公�
 如果只需先检查公开包能否在自己的 Mac 上安装，可以运行：
 
 ```sh
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.44 version
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.44 self-test
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.45 version
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.45 self-test
 ```
 
 这两条命令分别回读版本和运行模型自测，不会代替真实桌面体验验收。
@@ -119,9 +119,9 @@ npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.44 self-test
 vBuddy 使用官方 Qoder 套件 command Hooks 自动上报任务状态，MCP 提供工具并作为备用。千问的官方专家套件自带 STDIO MCP，共享运行器只读监听本机桌面生命周期并自动显示任务中与完成气泡。分别运行：
 
 ```sh
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.44 install --host vbuddy --apply
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.44 install --host qwen --apply
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.44 install --host doubao --print
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.45 install --host vbuddy --apply
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.45 install --host qwen --apply
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.45 install --host doubao --print
 ```
 
 vBuddy 打开“技能 · 扩展 → 专家套件 → 添加 → 上传套件”，选择输出中的 `vbuddy.archivePath`。不要用已证实不可用的 `install_from_path`，也不要直接写 `plugins-custom` 或私有注册表。vBuddy 的 MCP 备用配置由安装输出提供，不要手动拼接或拆分命令。
@@ -151,9 +151,9 @@ Kimi 插件“更新”只更新 Kimi 自己的插件副本。其他 Agent 的�
 
 | 渠道 | 当前状态 |
 |---|---|
-| GitHub | 已公开，可直接获取 0.2.44；不需要企业认证 |
+| GitHub | 已公开，可直接获取 0.2.45；不需要企业认证 |
 | Kimi 官方市场 | 个人插件可在详情页右上角「✉️」选择“申请发布到官方市场”，填写联系邮箱后由审核团队评估；申请不等于上架 |
-| WorkBuddy Connector 市场 | 需要企业认证；没有经营主体无法发布。0.2.44 Connector 本地候选已生成，未提交、未上架 |
+| WorkBuddy Connector 市场 | 需要企业认证；没有经营主体无法发布。0.2.45 Connector 本地候选已生成，未提交、未上架 |
 | 千问办公公共扩展 | 官方文档写明当前版本暂不支持个人用户上传或发布自建技能 |
 | 豆包 | 暂未找到支持个人公开发布此类桌宠插件的官方入口 |
 
@@ -161,7 +161,7 @@ Kimi 插件“更新”只更新 Kimi 自己的插件副本。其他 Agent 的�
 
 ## 当前验收边界
 
-0.2.44 公开版只有在指定 Git 标签下完成 WorkBuddy、vBuddy、千问和豆包的隔离安装、版本与哈希回读和自测后才发布为可用；KimiWork 使用官方插件导入与桌宠创建路线。公开安装结果、本机插件更新和真实宿主体验分别记录，任何一项都不冒充另外两项。
+0.2.45 公开版只有在指定 Git 标签下完成 WorkBuddy、vBuddy、千问和豆包的隔离安装、版本与哈希回读和自测后才发布为可用；KimiWork 使用官方插件导入与桌宠创建路线。公开安装结果、本机插件更新和真实宿主体验分别记录，任何一项都不冒充另外两项。
 
 以下项目仍需在真实环境单独验收：
 
