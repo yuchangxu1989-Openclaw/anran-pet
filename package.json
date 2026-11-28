@@ -1,6 +1,6 @@
 {
   "name": "anran-desktop-pet",
-  "version": "0.2.43",
+  "version": "0.2.44",
   "description": "Anran native desktop pet and MCP launcher for supported Agents",
   "license": "Apache-2.0",
   "private": false,
@@ -25,6 +25,7 @@
     "bin/",
     "assets/runtime/",
     "release-manifest.json",
-    "LICENSE"
+    "LICENSE",
+    "icon.png"
   ]
 }
