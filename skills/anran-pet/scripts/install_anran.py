@@ -139,7 +139,7 @@ HOST_ENTRIES = {
     "workbuddy": "插件 → MCP 服务器 → 配置 MCP",
     "vbuddy": "连接器 → 添加 → 粘贴 JSON 配置",
     "qwen": "扩展 → 连接器 → 添加 → 粘贴 JSON 配置",
-    "doubao": "技能 · 连接器 · 伙伴 → 新建 → 新建自定义连接器",
+    "doubao": "设置 → 插件·技能·连接器 → 添加 → 上传插件",
 }
 
 
@@ -170,6 +170,27 @@ def run_installer(host: str, apply: bool, config: Path | None = None,
     result = json.loads(completed.stdout)
     if result.get("requiresKimi") is not False:
         raise RuntimeError("Installed Anran runtime did not confirm independence from Kimi")
+    if result.get("host") == "doubao":
+        node = shutil.which("node")
+        if not node:
+            raise RuntimeError("Node.js is required to generate the official Doubao upload ZIP")
+        packaged = subprocess.run([
+            node, str(PLUGIN_ROOT / "bin" / "anran.js"), "package-doubao",
+        ], capture_output=True, text=True, timeout=120)
+        if packaged.returncode:
+            raise RuntimeError(packaged.stderr.strip() or "Doubao upload package failed")
+        archive = json.loads(packaged.stdout)
+        result["status"] = "awaiting_official_upload"
+        result["entry"] = archive["uploadEntry"]
+        result["next"] = "Open Doubao → 设置 → 插件·技能·连接器 → 添加 → 上传插件, select doubao.archivePath, then enable and verify a real task"
+        result["doubao"] = {
+            "archivePath": archive["zip"],
+            "archiveSHA256": archive["sha256"],
+            "version": archive["version"],
+            "uploadEntry": archive["uploadEntry"],
+            "uploaded": False,
+            "realDoubaoUpload": "pending",
+        }
     return result
 
 

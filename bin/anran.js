@@ -84,6 +84,64 @@ if (command === "mcp") {
   }
 }
 
+if (command === "package-doubao") {
+  const outputIndex = args.indexOf("--output");
+  const requestedOutput = outputIndex >= 0 ? args[outputIndex + 1] : undefined;
+  if (outputIndex >= 0 && !requestedOutput) fail("package-doubao requires a path after --output");
+  try {
+    const built = require("./doubao-package").buildDoubaoPackage({ pluginRoot: root, requestedOutput });
+    process.stdout.write(`${JSON.stringify(built, null, 2)}\n`);
+    process.exit(0);
+  } catch (error) {
+    fail(error.message);
+  }
+}
+
+if (["install", "connect"].includes(command)) {
+  const installed = spawnSync(binary, forwardedArgs, {
+    encoding: "utf8",
+    maxBuffer: 4 * 1024 * 1024,
+    env: process.env,
+  });
+  if (installed.error) fail(installed.error.message);
+  if (installed.status !== 0) {
+    process.stderr.write(installed.stderr || installed.stdout || "native installation failed\n");
+    process.exit(installed.status || 1);
+  }
+  let result;
+  try {
+    result = JSON.parse(installed.stdout);
+    if (result.requiresKimi !== false || result.version !== pkg.version || result.binarySHA256 !== manifest.runtime.binarySHA256) {
+      fail("installed native runtime readback does not match this package");
+    }
+    if (!result.executable || sha256(result.executable) !== manifest.runtime.binarySHA256) {
+      fail("stable native executable hash mismatch");
+    }
+  } catch (error) {
+    fail(`native installation readback failed: ${error.message}`);
+  }
+  if (result.host === "doubao") {
+    try {
+      const built = require("./doubao-package").buildDoubaoPackage({ pluginRoot: root });
+      result.status = "awaiting_official_upload";
+      result.entry = built.uploadEntry;
+      result.next = "Open Doubao → 设置 → 插件·技能·连接器 → 添加 → 上传插件, select doubao.archivePath, then enable and verify a real task";
+      result.doubao = {
+        archivePath: built.zip,
+        archiveSHA256: built.sha256,
+        version: built.version,
+        uploadEntry: built.uploadEntry,
+        uploaded: false,
+        realDoubaoUpload: "pending",
+      };
+    } catch (error) {
+      fail(`Doubao upload package failed: ${error.message}`);
+    }
+  }
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  process.exit(0);
+}
+
 const child = spawn(executable, forwardedArgs, { stdio: "inherit", env: process.env });
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => { if (!child.killed) child.kill(signal); });
