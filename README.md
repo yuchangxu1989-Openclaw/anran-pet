@@ -12,7 +12,7 @@
 
 安燃把原生桌宠、任务状态气泡和 Agent 连接放在同一个插件里。Kimi、WorkBuddy、vBuddy、千问和豆包共用同一份角色素材与原生运行器，不需要另装第二个 MCP 产品，也不需要手动解压运行器。
 
-**当前公开版本：0.2.46｜Apple Silicon Mac｜Apache-2.0**
+**当前公开版本：0.2.47｜Apple Silicon Mac｜Apache-2.0**
 
 ### 桌面上的一个伙伴
 
@@ -81,7 +81,7 @@ WorkBuddy 5.0.0 及以上版本可以在官方 MCP 配置中使用下面的公�
       "command": "npx",
       "args": [
         "-y",
-        "github:yuchangxu1989-Openclaw/anran-pet#v0.2.46",
+        "github:yuchangxu1989-Openclaw/anran-pet#v0.2.47",
         "mcp",
         "--stdio",
         "--host",
@@ -102,8 +102,8 @@ WorkBuddy 5.0.0 及以上版本可以在官方 MCP 配置中使用下面的公�
 如果只需先检查公开包能否在自己的 Mac 上安装，可以运行：
 
 ```sh
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.46 version
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.46 self-test
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.47 version
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.47 self-test
 ```
 
 这两条命令分别回读版本和运行模型自测，不会代替真实桌面体验验收。
@@ -119,9 +119,9 @@ npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.46 self-test
 vBuddy 使用官方 Qoder 套件 command Hooks 自动上报任务状态，MCP 提供工具并作为备用。千问的官方专家套件自带 STDIO MCP，共享运行器只读监听本机桌面生命周期并自动显示任务中与完成气泡。分别运行：
 
 ```sh
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.46 install --host vbuddy --apply
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.46 install --host qwen --apply
-npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.46 install --host doubao --print
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.47 install --host vbuddy --apply
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.47 install --host qwen --apply
+npx -y github:yuchangxu1989-Openclaw/anran-pet#v0.2.47 install --host doubao --print
 ```
 
 vBuddy 打开“技能 · 扩展 → 专家套件 → 添加 → 上传套件”，选择输出中的 `vbuddy.archivePath`。不要用已证实不可用的 `install_from_path`，也不要直接写 `plugins-custom` 或私有注册表。vBuddy 的 MCP 备用配置由安装输出提供，不要手动拼接或拆分命令。
@@ -132,7 +132,7 @@ vBuddy 打开“技能 · 扩展 → 专家套件 → 添加 → 上传套件”
 
 vBuddy 已于 2026-11-26 固定“【M4安全】vivo企业专属模型”完成真实任务验收，观察到“正在处理”与“已完成”气泡，没有“等你确认”或叹号气泡。千问早期版本已回读 MCP“已连接”、开关开启和七个工具；宿主日志确认当前 OpenCode 策略不执行 Qoder command Hooks，因此共享运行器只读监听本机桌面生命周期。候选运行器已在隔离环境中实测任务开始、带真实标题的完成卡片与自动隐藏；新版官方套件和正式共享进程仍需分别复验。
 
-千问的桌面日志是唯一任务建卡来源，套件不携带 command Hooks，旧 HTTP 与模型主动 MCP 不再建卡，避免同一任务出现重复气泡；无需再到企业后台配置补充事件。豆包由共享运行器只读监听桌面 `agent_task_status` 与会话结束记录，自动显示任务中、完成或失败，不依赖模型主动调用 MCP。任务标题只取当前会话唯一 main Agent 的 assignment 最新“需求”与 trajectory 最新用户记录，按较新的文件写入选择；同一会话的后续需求更新原卡，缺失或归属不唯一时回退为“未命名任务”。没有会话 ID 的历史标题候选与路由事件不再参与改名。真实日志回放、真实桌面视觉和正式共享进程分别记录，互不冒充。
+千问的桌面日志是唯一任务建卡来源，套件不携带 command Hooks，旧 HTTP 与模型主动 MCP 不再建卡，避免同一任务出现重复气泡；无需再到企业后台配置补充事件。豆包由共享运行器只读监听桌面 `agent_task_status` 与会话结束记录，自动显示任务中、完成或失败，不依赖模型主动调用 MCP。任务标题优先取当前会话唯一显式 main Agent；没有显式 main 时，只允许唯一可读取 assignment 的 Agent 受限回退，再从 assignment 最新“需求”与 trajectory 最新用户记录中按较新的文件写入选择。多 Agent 无显式 main、多个显式 main 或 assignment 缺失时不猜题，也不靠旧 trajectory 继承上一回合标题。同一会话的后续需求更新原卡，没有会话 ID 的历史标题候选与路由事件不参与改名。真实日志回放、真实桌面视觉和正式共享进程分别记录，互不冒充。
 
 ## 一次升级，各端使用同一份产品
 
@@ -151,9 +151,9 @@ Kimi 插件“更新”只更新 Kimi 自己的插件副本。其他 Agent 的�
 
 | 渠道 | 当前状态 |
 |---|---|
-| GitHub | 已公开，可直接获取 0.2.46；不需要企业认证 |
+| GitHub | 已公开，可直接获取 0.2.47；不需要企业认证 |
 | Kimi 官方市场 | 个人插件可在详情页右上角「✉️」选择“申请发布到官方市场”，填写联系邮箱后由审核团队评估；申请不等于上架 |
-| WorkBuddy Connector 市场 | 需要企业认证；没有经营主体无法发布。0.2.46 Connector 本地候选已生成，未提交、未上架 |
+| WorkBuddy Connector 市场 | 需要企业认证；没有经营主体无法发布。0.2.47 Connector 本地候选已生成，未提交、未上架 |
 | 千问办公公共扩展 | 官方文档写明当前版本暂不支持个人用户上传或发布自建技能 |
 | 豆包 | 暂未找到支持个人公开发布此类桌宠插件的官方入口 |
 
@@ -161,7 +161,7 @@ Kimi 插件“更新”只更新 Kimi 自己的插件副本。其他 Agent 的�
 
 ## 当前验收边界
 
-0.2.46 公开版只有在指定 Git 标签下完成 WorkBuddy、vBuddy、千问和豆包的隔离安装、版本与哈希回读和自测后才发布为可用；KimiWork 使用官方插件导入与桌宠创建路线。公开安装结果、本机插件更新和真实宿主体验分别记录，任何一项都不冒充另外两项。
+0.2.47 公开版只有在指定 Git 标签下完成 WorkBuddy、vBuddy、千问和豆包的隔离安装、版本与哈希回读和自测后才发布为可用；KimiWork 使用官方插件导入与桌宠创建路线。公开安装结果、本机插件更新和真实宿主体验分别记录，任何一项都不冒充另外两项。
 
 以下项目仍需在真实环境单独验收：
 

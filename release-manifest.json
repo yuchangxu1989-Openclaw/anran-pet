@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "productVersion": "0.2.46",
+  "productVersion": "0.2.47",
   "platform": "darwin",
   "arch": "arm64",
   "requiresKimi": false,
-  "experienceContractSha256": "84a44c627a9efe2bafe164cad8e603bd580bb9142ac437e616d5d52575f9a7b6",
+  "experienceContractSha256": "555239a3ba0fa6a35522f540dd291a9cbd00429b46af93a215c48369d2a98012",
   "runtime": {
-    "binarySHA256": "b5541c2bd02f636e6767d10742f9d477cbce53ff760e24e0f62809a8f7a824fd",
+    "binarySHA256": "7d52d81235e41857ced9ad833eb3d7d8dcb78a324ba5de0bebaf12cd98b77559",
     "resources": {
       "pet.json": "7d4a3b058070ece1a247c40fd8f9da86375a362282e2e0c81a68a25c9dfddcab",
       "spritesheet.webp": "9174d743fadf88a69b2002df47938f0e57d6b8ed7a0cdf6db76fb5f2892bb476",
